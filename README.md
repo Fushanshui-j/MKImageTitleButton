@@ -4,51 +4,60 @@
 
 ## 运行示例
 
-用 Xcode 打开 [示例工程](Example/MKImageTitleButtonExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。工程通过相对路径引用本地包。[查看完整示例](Example/MKImageTitleButtonExample.swift)。
+克隆仓库后，在 Xcode 打开 [MKImageTitleButtonExample.xcodeproj](Example/MKImageTitleButtonExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/MKImageTitleButtonExample.swift) 中查看完整实现。
 
-点击星标切换收藏状态。改变 imagePlacement 可以把图标放在文字上方、下方、前侧或尾侧。mk_imageSize 控制图片尺寸，mk_contentInsets 控制内边距。仅支持代码初始化。
+UIKit 演示四种图文方向、纯文字和纯图片。点击方向卡片，拖动滑块调整间距，再点收藏按钮切换选中状态。
 
-## Swift Package Manager
+<img src="Docs/MKImageTitleButton1.jpg" width="275" alt="MKImageTitleButton 示例">
+<img src="Docs/MKImageTitleButton2.jpg" width="275" alt="MKImageTitleButton 另一种显示状态">
 
-本地开发时在 Xcode 中选择 File → Add Package Dependencies → Add Local，选择本仓库根目录并勾选 `MKImageTitleButton`。使用远程版本时，添加以下依赖，并在目标的 dependencies 中添加 `.product(name: "MKImageTitleButton", package: "MKImageTitleButton")`。
+## 集成
+
+### Swift Package Manager
+
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKImageTitleButton.git`，选择分支 `main`，将 `MKImageTitleButton` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
-.package(url: "https://github.com/Fushanshui-j/MKImageTitleButton.git", from: "1.0.0")
+// Package.dependencies
+.package(url: "https://github.com/Fushanshui-j/MKImageTitleButton.git", branch: "main")
+
+// target.dependencies
+.product(name: "MKImageTitleButton", package: "MKImageTitleButton")
 ```
 
-## CocoaPods
-
-在 Podfile 的应用 target 内添加以下一行，按实际目录调整路径，再运行 `pod install` 并打开生成的 workspace。
+### CocoaPods
 
 ```ruby
-pod 'MKImageTitleButton', :path => '../MKImageTitleButton'
-# 使用远程版本时，可将上面一行替换成下面一行
-# pod 'MKImageTitleButton', :git => 'https://github.com/Fushanshui-j/MKImageTitleButton.git', :tag => '1.0.0'
+pod 'MKImageTitleButton', :git => 'https://github.com/Fushanshui-j/MKImageTitleButton.git', :branch => 'main'
 ```
 
-依赖情况：仅使用系统框架。
+执行 `pod install` 后打开工作区。两种方式任选其一。
 
-## 使用片段
+## UIKit 用法
 
 ```swift
 import MKImageTitleButton
 
 let button = MKImageTitleButton.make(
-    title: "收藏", titleColor: .systemBlue,
-    image: UIImage(systemName: "star"),
-    imagePlacement: .top, imagePadding: 8
+    title: "收藏作品", titleColor: .label,
+    image: UIImage(systemName: "heart"),
+    imagePlacement: .top, imagePadding: 8,
+    contentInsets: .init(top: 12, leading: 16, bottom: 12, trailing: 16)
 )
+button.mk_imageSize = CGSize(width: 24, height: 24)
+button.mk_isHighlightEnabled = true
+button.setTitle("取消收藏", for: .selected)
+button.setImage(UIImage(systemName: "heart.fill"), for: .selected)
 button.addAction(UIAction { [weak button] _ in
-    guard let button else { return }
-    button.isSelected.toggle()
-    button.setImage(UIImage(systemName: button.isSelected ? "star.fill" : "star"), for: .normal)
+    button?.isSelected.toggle()
 }, for: .touchUpInside)
 ```
 
-## 作者
+- `mk_imagePlacement` 支持 `.leading`、`.trailing`、`.top`、`.bottom`。前后方向遵循布局方向。
+- 只传入标题或图片即可显示单项。用 `mk_imagePadding` 改变图文间距，用 `mk_contentInsets` 设置内容边距。
+- `mk_backgroundView` 可放自定义背景，静态背景图可用工厂方法的 `backgroundImage` 参数。
+- 文字字体用 `titleLabel?.font` 设置。使用代码初始化，避免在 Storyboard 中解码。
 
-[Fushanshui](https://github.com/Fushanshui-j)
+## 作者与许可
 
-## 许可
-
-见 [LICENSE](LICENSE)。
+[Fushanshui](https://github.com/Fushanshui-j) · [LICENSE](LICENSE)
