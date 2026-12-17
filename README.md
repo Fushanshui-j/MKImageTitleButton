@@ -15,11 +15,11 @@ UIKit 演示四种图文方向、纯文字和纯图片。点击方向卡片，�
 
 ### Swift Package Manager
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKImageTitleButton.git`，选择分支 `main`，将 `MKImageTitleButton` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKImageTitleButton.git`，选择分支 `master`，将 `MKImageTitleButton` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
 // Package.dependencies
-.package(url: "https://github.com/Fushanshui-j/MKImageTitleButton.git", branch: "main")
+.package(url: "https://github.com/Fushanshui-j/MKImageTitleButton.git", branch: "master")
 
 // target.dependencies
 .product(name: "MKImageTitleButton", package: "MKImageTitleButton")
@@ -28,7 +28,7 @@ UIKit 演示四种图文方向、纯文字和纯图片。点击方向卡片，�
 ### CocoaPods
 
 ```ruby
-pod 'MKImageTitleButton', :git => 'https://github.com/Fushanshui-j/MKImageTitleButton.git', :branch => 'main'
+pod 'MKImageTitleButton', :git => 'https://github.com/Fushanshui-j/MKImageTitleButton.git', :branch => 'master'
 ```
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
