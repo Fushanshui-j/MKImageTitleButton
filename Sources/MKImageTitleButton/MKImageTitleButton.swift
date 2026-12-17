@@ -95,6 +95,18 @@ public final class MKImageTitleButton: UIButton {
         mk_imagePadding = imagePadding
         mk_contentInsets = contentInsets
         super.init(frame: .zero)
+        configureButton()
+    }
+
+    public required init?(coder: NSCoder) {
+        mk_imagePlacement = .leading
+        mk_imagePadding = 5
+        mk_contentInsets = nil
+        super.init(coder: coder)
+        configureButton()
+    }
+
+    private func configureButton() {
         titleLabel?.numberOfLines = 1
         titleLabel?.lineBreakMode = .byTruncatingTail
         titleLabel?.textAlignment = .center
@@ -102,9 +114,6 @@ public final class MKImageTitleButton: UIButton {
         imageView?.contentMode = .scaleAspectFit
         imageView?.clipsToBounds = true
     }
-
-    @available(*, unavailable, message: "请使用 init(imagePlacement:imagePadding:contentInsets:)")
-    public required init?(coder: NSCoder) { fatalError() }
 
     /// 创建按钮并设置 `.normal` 状态的内容。图片默认位于标题的 `.leading` 侧。
     /// `titleFont` 直接设置到 `titleLabel`，由各状态的普通标题共用。

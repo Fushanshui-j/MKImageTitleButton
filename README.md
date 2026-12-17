@@ -75,7 +75,7 @@ NSLayoutConstraint.activate([
 - `mk_imagePlacement` 支持 `.leading`、`.trailing`、`.top`、`.bottom`。前后方向遵循布局方向。
 - 只传入标题或图片即可显示单项。用 `mk_imagePadding` 改变图文间距，用 `mk_contentInsets` 设置内容边距。
 - `mk_backgroundView` 可放自定义背景，静态背景图可用工厂方法的 `backgroundImage` 参数。
-- 文字字体用 `titleLabel?.font` 设置。使用代码初始化，避免在 Storyboard 中解码。
+- 文字字体用 `titleLabel?.font` 设置。也可在 XIB 或 Storyboard 中将 UIButton 的 Class 和 Module 设为 `MKImageTitleButton`，Type 选 Custom，Style 选 Default，保持 `configuration == nil`。解码后默认图片在前、间距 5 pt。可在 `viewDidLoad` 中通过 IBOutlet 调整 `mk_imagePlacement` 和 `mk_imagePadding`。
 
 ## 作者与许可
 
