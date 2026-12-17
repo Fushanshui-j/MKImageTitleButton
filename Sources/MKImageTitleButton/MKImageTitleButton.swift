@@ -168,6 +168,8 @@ public final class MKImageTitleButton: UIButton {
             if let index = views.firstIndex(where: { $0 === imageView || $0 === titleLabel }),
                index == 0 || views[index - 1] !== background {
                 insertSubview(background, belowSubview: views[index])
+            } else if background.superview !== self {
+                insertSubview(background, at: 0)
             }
         }
 
@@ -285,7 +287,7 @@ private extension MKImageTitleButton {
         } else {
             size = currentImage.size
         }
-        guard size.width > 0, size.height > 0 else { return .zero }
+        guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else { return .zero }
         let scale = min(1, width / size.width, height / size.height)
         return CGSize(width: size.width * scale, height: size.height * scale)
     }
