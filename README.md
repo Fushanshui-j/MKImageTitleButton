@@ -4,7 +4,7 @@
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [MKImageTitleButtonExample.xcodeproj](Example/MKImageTitleButtonExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/MKImageTitleButtonExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [MKImageTitleButtonExample.xcodeproj](Example/MKImageTitleButtonExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKImageTitleButtonExample.swift) 中查看完整实现。
 
 UIKit 演示四种图文方向、纯文字和纯图片。点击方向卡片，拖动滑块调整间距，再点收藏按钮切换选中状态。
 
